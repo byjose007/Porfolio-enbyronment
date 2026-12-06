@@ -16,56 +16,34 @@ interface ArticleContent {
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    @if (note()) {
-      <main class="wrap article-container" style="animation: fadeIn 0.6s ease forwards;">
-        <a (click)="goBack()" class="back-btn">
-          <span>←</span>
-          <span>{{ currentLang() === 'es' ? 'Volver al inicio' : 'Back to home' }}</span>
-        </a>
-
-        <header class="article-header">
+    <div class="wrap" style="padding-bottom: 96px">
+      @if (note()) {
+        <article class="article page-head">
+          <a class="back" routerLink="/notas">← {{ currentLang() === 'es' ? 'Todas las notas' : 'All notes' }}</a>
           <div class="article-meta">
-            <span class="category">{{ note()!.category[currentLang()] }}</span>
+            <span>{{ note()!.category[currentLang()] }}</span>
             <span>·</span>
             <span>{{ note()!.date }}</span>
             <span>·</span>
             <span>{{ note()!.readTime[currentLang()] }}</span>
           </div>
           <h1 class="article-title">{{ note()!.title[currentLang()] }}</h1>
-        </header>
-
-        <article class="article-body" [innerHTML]="bodyContent()"></article>
-
-        <div style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 32px; display: flex; justify-content: space-between; align-items: center;">
-          <a (click)="goBack()" class="back-btn" style="margin-bottom: 0;">
-            <span>←</span>
-            <span>{{ currentLang() === 'es' ? 'Volver al inicio' : 'Back to home' }}</span>
-          </a>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mute);">
-            enbyronment.dev · 2026
-          </span>
+          <div class="article-body" [innerHTML]="bodyContent()"></div>
+          <hr class="rule" style="margin: 56px 0 24px" />
+          <p class="ink2">
+            {{ currentLang() === 'es' ? '¿Te ha servido? Escríbeme en' : 'Found it useful? Find me on' }}
+            <a class="link" href="https://www.linkedin.com/in/byron-armijos" target="_blank" rel="noopener">LinkedIn</a>.
+          </p>
+        </article>
+      } @else {
+        <div class="page-head">
+          <h1 class="h-page">{{ currentLang() === 'es' ? 'No encuentro esa nota.' : "I can't find that note." }}</h1>
+          <br />
+          <a class="link" routerLink="/notas">← {{ currentLang() === 'es' ? 'Todas las notas' : 'All notes' }}</a>
         </div>
-      </main>
-    } @else {
-      <div class="wrap article-container" style="text-align: center; padding: 180px 0;">
-        <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; margin-bottom: 24px;">
-          {{ currentLang() === 'es' ? 'Nota no encontrada' : 'Note not found' }}
-        </h2>
-        <a [routerLink]="['/']" class="back-btn">
-          ← {{ currentLang() === 'es' ? 'Volver al inicio' : 'Back to home' }}
-        </a>
-      </div>
-    }
+      }
+    </div>
   `,
-  styles: [`
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .back-btn {
-      user-select: none;
-    }
-  `]
 })
 export class NoteDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
@@ -128,7 +106,7 @@ export class NoteDetailComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/'], { fragment: 'notes' });
+    this.router.navigate(['/notas']);
   }
 
   // Complete database of the articles bilingually

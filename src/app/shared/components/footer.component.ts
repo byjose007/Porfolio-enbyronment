@@ -1,22 +1,33 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
-import { ContentService } from '../../core/services/content.service';
+import { UI } from '../../core/i18n';
+import { SITE } from '../../core/site.config';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
+  imports: [RouterLink],
   template: `
-    <footer>
+    <footer class="site-foot">
       <div class="wrap foot-inner">
-        <span>{{ t().footer.text }}<span class="accent">enbyronment.dev</span></span>
-        <span><span class="accent">v1.0</span></span>
+        <div>
+          <div>© {{ year }} Byron Armijos · {{ site.domain }}</div>
+          <div class="muted">{{ ui().footer.line }}</div>
+        </div>
+        <nav aria-label="Pie">
+          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+          <a [href]="site.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a [href]="site.github" target="_blank" rel="noopener">GitHub</a>
+          <a routerLink="/notas">{{ ui().nav.notes }}</a>
+        </nav>
       </div>
     </footer>
-  `
+  `,
 })
 export class FooterComponent {
-  readonly languageService = inject(LanguageService);
-  private contentService = inject(ContentService);
-
-  t = () => this.contentService.translations[this.languageService.currentLang()];
+  private language = inject(LanguageService);
+  readonly ui = computed(() => UI[this.language.currentLang()]);
+  readonly site = SITE;
+  readonly year = new Date().getFullYear();
 }

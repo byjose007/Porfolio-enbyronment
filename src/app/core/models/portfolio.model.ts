@@ -1,18 +1,47 @@
+export type Lang = 'es' | 'en';
+
 export interface BilingualText {
   es: string;
   en: string;
 }
 
-export interface Project {
+export interface BilingualList {
+  es: string[];
+  en: string[];
+}
+
+export interface Service {
   id: string;
-  number: string;
-  client: string;
-  title: BilingualText;
-  tag: BilingualText;
-  description: BilingualText;
-  metricNum: string;
-  metricLabel: BilingualText;
+  name: BilingualText;
+  promise: BilingualText;
+  problem: BilingualText;
+  forWhom: BilingualText;
+  includes: BilingualList;
+  timeline: BilingualText;
+  price: BilingualText;
+  priceNote?: BilingualText;
+}
+
+export interface SecondaryService {
+  name: BilingualText;
+  line: BilingualText;
+}
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  kind: BilingualText;
+  client: BilingualText;
+  year: string;
+  summary: BilingualText;
+  role: BilingualText;
+  problem: BilingualText;
+  solution: BilingualText;
+  result: BilingualText;
+  /** Capas de arquitectura, de entrada a salida. */
+  architecture: { label: string; detail: BilingualText }[];
   stack: string[];
+  quote?: BilingualText;
 }
 
 export interface ExperienceItem {
@@ -21,7 +50,6 @@ export interface ExperienceItem {
   company: string;
   companySub?: string;
   description: BilingualText;
-  dim?: boolean;
 }
 
 export interface TechnicalNote {
@@ -32,18 +60,4 @@ export interface TechnicalNote {
   readTime: BilingualText;
   category: BilingualText;
   slug: string;
-}
-
-export interface CaseStudy {
-  id: string;
-  title: BilingualText;
-  client: string;
-  period: string;
-  role: BilingualText;
-  overview: BilingualText;
-  challenge: BilingualText;
-  solution: BilingualText;
-  impact: BilingualText;
-  stats: { value: string; label: BilingualText }[];
-  stack: string[];
 }
