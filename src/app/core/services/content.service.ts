@@ -4,7 +4,6 @@ import {
   ExperienceItem,
   SecondaryService,
   Service,
-  TechnicalNote,
 } from '../models/portfolio.model';
 
 @Injectable({ providedIn: 'root' })
@@ -17,8 +16,8 @@ export class ContentService {
       id: 'whatsapp',
       name: { es: 'Asistente de WhatsApp con IA', en: 'AI assistant for WhatsApp' },
       promise: {
-        es: 'Tu WhatsApp responde y agenda solo.',
-        en: 'Your WhatsApp answers and books on its own.',
+        es: 'Tu WhatsApp contesta y agenda citas, también de noche.',
+        en: 'Your WhatsApp replies and books appointments, even at night.',
       },
       problem: {
         es: 'Mensajes sin contestar fuera de horario, citas que se pierden y alguien del equipo respondiendo lo mismo cincuenta veces al día.',
@@ -58,8 +57,8 @@ export class ContentService {
       id: 'automatizacion',
       name: { es: 'Sprint de automatización', en: 'Automation sprint' },
       promise: {
-        es: 'Dos semanas, un proceso menos a mano.',
-        en: 'Two weeks, one less process done by hand.',
+        es: 'En dos semanas, una tarea menos que hacer a mano.',
+        en: 'In two weeks, one less task done by hand.',
       },
       problem: {
         es: 'Datos que se copian entre Excel, el correo y otro sistema. Reportes que alguien arma cada lunes. Formularios que todavía son de papel.',
@@ -97,8 +96,8 @@ export class ContentService {
       id: 'angular',
       name: { es: 'Modernización de Angular', en: 'Angular modernisation' },
       promise: {
-        es: 'Para la aplicación que nadie quiere tocar.',
-        en: 'For the app nobody wants to touch.',
+        es: 'Pongo al día esa aplicación que nadie se atreve a tocar.',
+        en: 'I bring that app nobody dares to touch up to date.',
       },
       problem: {
         es: 'Aplicaciones Angular antiguas, migraciones a standalone y Signals pendientes, micro-frontends que se pisan entre sí, pantallas lentas.',
@@ -270,22 +269,6 @@ export class ContentService {
     },
   ];
 
-  /** Casos que faltan por escribir. Se muestran como recuadro PENDIENTE. */
-  readonly pendingCases = [
-    {
-      title: 'RapiRaptor',
-      hint: 'Publicar cuando el contrato esté firmado y con permiso del cliente. Falta: problema (5 años de pedidos por WhatsApp), solución, resultado con números, stack y arquitectura.',
-    },
-    {
-      title: 'Villozam',
-      hint: 'Web entregada con documentación de traspaso. Falta: URL, qué necesitaba el cliente, qué se entregó, resultado y una captura.',
-    },
-    {
-      title: 'Sarango Real Estate',
-      hint: 'Web entregada. Falta: URL, objetivo, qué se entregó, resultado y una captura. Opcional como caso corto.',
-    },
-  ];
-
   /** Trabajo adicional que aparece en el perfil, sin caso completo. */
   readonly otherWork = [
     {
@@ -384,75 +367,6 @@ export class ContentService {
     {
       group: { es: 'Forma de trabajar', en: 'Practice' },
       items: ['WCAG 2.1 AA', 'Jest', 'Azure CI/CD', 'Docker', 'OpenSpec + Claude Code'],
-    },
-  ];
-
-  /* ------------------------------------------------------------------ */
-  /* Notas                                                               */
-  /* ------------------------------------------------------------------ */
-  readonly technicalNotes: TechnicalNote[] = [
-    {
-      id: 'signals-vs-rxjs',
-      title: {
-        es: 'Signals no es un RxJS peor: es lo que usas cuando no necesitas RxJS',
-        en: 'Signals is not a worse RxJS: it is what you use when you don\'t need RxJS',
-      },
-      excerpt: {
-        es: 'Por qué las Signals de Angular no vienen a sustituir a RxJS, sino a ahorrarte complejidad en el estado de la interfaz.',
-        en: 'Why Angular Signals are not here to replace RxJS, but to save you complexity in UI state.',
-      },
-      date: '05/2026',
-      readTime: { es: '5 min', en: '5 min' },
-      category: { es: 'Angular', en: 'Angular' },
-      slug: 'signals-vs-rxjs',
-    },
-    {
-      id: 'por-que-angular',
-      title: { es: 'Por qué sigo eligiendo Angular en 2026', en: 'Why I keep choosing Angular in 2026' },
-      excerpt: {
-        es: 'Consistencia, un camino de actualización razonable y equipos grandes que pueden trabajar sin pisarse.',
-        en: 'Consistency, a sensible upgrade path and large teams that can work without stepping on each other.',
-      },
-      date: '05/2026',
-      readTime: { es: '4 min', en: '4 min' },
-      category: { es: 'Opinión', en: 'Opinion' },
-      slug: 'por-que-angular',
-    },
-    {
-      id: 'mostrar-menos',
-      title: { es: 'Mostrar menos para que el usuario entienda más', en: 'Show less so the user understands more' },
-      excerpt: {
-        es: 'Formularios densos, revelación progresiva y lo que aprendí haciendo pantallas para gente con prisa.',
-        en: 'Dense forms, progressive disclosure and what I learned building screens for people in a hurry.',
-      },
-      date: '05/2026',
-      readTime: { es: '6 min', en: '6 min' },
-      category: { es: 'Usabilidad', en: 'Usability' },
-      slug: 'mostrar-menos',
-    },
-    {
-      id: 'claude-code',
-      title: { es: 'Usar Claude Code sin volverte dependiente', en: 'Using Claude Code without becoming dependent' },
-      excerpt: {
-        es: 'Cómo meto herramientas de IA en mi día a día sin dejar de entender el código que entrego.',
-        en: 'How I use AI tools every day without losing track of the code I ship.',
-      },
-      date: '05/2026',
-      readTime: { es: '5 min', en: '5 min' },
-      category: { es: 'IA', en: 'AI' },
-      slug: 'claude-code',
-    },
-    {
-      id: 'vy-vortex-demo',
-      title: { es: 'Lo que no medimos antes de la primera demo', en: 'What we didn\'t measure before the first demo' },
-      excerpt: {
-        es: 'Un producto rápido que casi fracasa porque nadie midió cuánto costaba entenderlo.',
-        en: 'A fast product that nearly failed because nobody measured how hard it was to understand.',
-      },
-      date: '05/2026',
-      readTime: { es: '5 min', en: '5 min' },
-      category: { es: 'Aviación', en: 'Aviation' },
-      slug: 'vy-vortex-demo',
     },
   ];
 }

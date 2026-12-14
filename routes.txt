@@ -1,14 +1,4 @@
 /
-/servicios
-/casos
 /casos/datalog
 /casos/vy-vortex
 /casos/pegasi
-/perfil
-/contacto
-/notas
-/notas/signals-vs-rxjs
-/notas/por-que-angular
-/notas/mostrar-menos
-/notas/claude-code
-/notas/vy-vortex-demo

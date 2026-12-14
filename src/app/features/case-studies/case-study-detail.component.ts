@@ -1,7 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PendingComponent } from '../../shared/components/pending.component';
 import { map } from 'rxjs/operators';
 import { LanguageService } from '../../core/services/language.service';
 import { ContentService } from '../../core/services/content.service';
@@ -12,79 +11,67 @@ import { BilingualText } from '../../core/models/portfolio.model';
 @Component({
   selector: 'app-case-study-detail',
   standalone: true,
-  imports: [RouterLink, PendingComponent],
+  imports: [RouterLink],
   template: `
-    <div class="wrap" style="padding-bottom: 96px">
+    <article class="wrap case">
       @if (study(); as c) {
-        <header class="page-head" style="padding-bottom: 0">
-          <a class="back" routerLink="/casos">← {{ ui().cases.back }}</a>
-          <span class="eyebrow">{{ tr(c.kind) }}</span>
-          <h1 class="h-page">{{ c.title }}</h1>
-          <p class="lead">{{ tr(c.summary) }}</p>
+        <a class="back" routerLink="/" fragment="proyectos">
+          <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5.5 4.5 10 9 14.5" /></svg>
+          {{ ui().cases.back }}
+        </a>
 
-          <div class="case-meta">
-            <div><span class="lbl">{{ ui().cases.client }}</span><div class="v">{{ tr(c.client) }}</div></div>
-            <div><span class="lbl">{{ ui().cases.role }}</span><div class="v">{{ tr(c.role) }}</div></div>
-            <div><span class="lbl">{{ ui().cases.year }}</span><div class="v">{{ c.year }}</div></div>
-          </div>
+        <header class="case-head">
+          <h1>{{ c.title }}</h1>
+          <p class="case-lead">{{ tr(c.summary) }}</p>
+          <dl class="spec case-spec">
+            <div class="spec-row"><dt>{{ ui().cases.client }}</dt><dd>{{ tr(c.client) }}</dd></div>
+            <div class="spec-row"><dt>{{ ui().cases.role }}</dt><dd>{{ tr(c.role) }}</dd></div>
+            <div class="spec-row"><dt>{{ ui().cases.year }}</dt><dd>{{ c.year }}</dd></div>
+          </dl>
         </header>
 
-        <section class="sec-tight" style="padding-top: 56px">
-          <div class="case-body">
+        <div class="case-body">
+          <section>
             <h2>{{ ui().cases.problem }}</h2>
             <p>{{ tr(c.problem) }}</p>
-
+          </section>
+          <section>
             <h2>{{ ui().cases.solution }}</h2>
             <p>{{ tr(c.solution) }}</p>
-
-            @if (c.quote) {
-              <span></span>
-              <p class="pull">{{ tr(c.quote) }}</p>
-            }
-
+            @if (c.quote) { <blockquote>{{ tr(c.quote) }}</blockquote> }
+          </section>
+          <section>
             <h2>{{ ui().cases.result }}</h2>
-            <div>
-              <p>{{ tr(c.result) }}</p>
-              @if (c.id === 'datalog') {
-                <app-pending label="Vídeo demo de DataLog (90 s)" hint="Una anomalía entrando, el diagnóstico con la fuente citada y un caso en el que el sistema se abstiene. Es la prueba más fuerte de «no inventa»." />
-              }
-            </div>
-
+            <p>{{ tr(c.result) }}</p>
+          </section>
+          <section>
             <h2>{{ ui().cases.architecture }}</h2>
-            <div>
-              <ol class="arch">
-                @for (a of c.architecture; track a.label) {
-                  <li><b>{{ a.label }}</b><span>{{ tr(a.detail) }}</span></li>
-                }
-              </ol>
-              <app-pending
-                label="Diagrama o captura real"
-                hint="Opcional: una captura de la interfaz (sin datos sensibles del cliente) o el diagrama de arquitectura real exportado a SVG/PNG en /public. Mejor que cualquier imagen de stock." />
-            </div>
-
+            <dl class="career">
+              @for (a of c.architecture; track a.label) {
+                <div class="career-row"><dt>{{ a.label }}</dt><dd>{{ tr(a.detail) }}</dd></div>
+              }
+            </dl>
+          </section>
+          <section>
             <h2>{{ ui().cases.stack }}</h2>
-            <div class="tags">
-              @for (s of c.stack; track s) { <span>{{ s }}</span> }
-            </div>
-          </div>
-        </section>
-
-        <nav class="case-foot">
-          <a routerLink="/casos"><span class="lbl">←</span><span class="t">{{ ui().cases.back }}</span></a>
-          @if (next(); as n) {
-            <a [routerLink]="['/casos', n.id]" style="text-align: right">
-              <span class="lbl">{{ ui().cases.next }} →</span><span class="t">{{ n.title }}</span>
-            </a>
-          }
-        </nav>
-      } @else {
-        <div class="page-head">
-          <h1 class="h-page">{{ ui().cases.notFound }}</h1>
-          <br />
-          <a class="link" routerLink="/casos">← {{ ui().cases.back }}</a>
+            <p>{{ c.stack.join(', ') }}</p>
+          </section>
         </div>
+
+        @if (next(); as n) {
+          <a class="case-next" [routerLink]="['/casos', n.id]">
+            <span>{{ ui().cases.next }}</span>
+            <b>{{ n.title }}</b>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" /></svg>
+          </a>
+        }
+      } @else {
+        <header class="case-head">
+          <h1>{{ ui().cases.notFound }}</h1>
+          <a class="link" routerLink="/">{{ ui().cases.back }}</a>
+        </header>
       }
-    </div>
+    </article>
   `,
 })
 export class CaseStudyDetailComponent {
@@ -110,12 +97,7 @@ export class CaseStudyDetailComponent {
     effect(() => {
       const c = this.study();
       if (!c) return;
-      this.seo.set({
-        title: `${c.title} · ${this.tr(c.kind)}`,
-        description: this.tr(c.summary),
-        path: `/casos/${c.id}`,
-        type: 'article',
-      });
+      this.seo.set({ title: c.title, description: this.tr(c.summary), path: `/casos/${c.id}`, type: 'article' });
     });
   }
 }
