@@ -36,7 +36,11 @@ import { BilingualList, BilingualText } from '../../core/models/portfolio.model'
         </div>
 
         <figure class="hero-photo">
-          <img src="byron-portada.png" width="764" height="1024" [alt]="ui().hero.photoAlt" fetchpriority="high" />
+          <picture>
+            <source srcset="byron-portada.avif" type="image/avif" />
+            <source srcset="byron-portada.webp" type="image/webp" />
+            <img src="byron-portada.png" width="764" height="1024" [alt]="ui().hero.photoAlt" fetchpriority="high" decoding="async" />
+          </picture>
         </figure>
 
         <dl class="spec" [attr.aria-label]="ui().hero.specLabel">
