@@ -1,29 +1,44 @@
-import { Injectable, signal, effect, inject } from '@angular/core';
+import { Injectable, afterNextRender, effect, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 export type Lang = 'es' | 'en';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LanguageService {
   private isBrowser = typeof window !== 'undefined';
   private document = inject(DOCUMENT);
-  private langSignal = signal<Lang>(this.getInitialLang());
-  
+  // Arranca siempre en 'es' para coincidir con el HTML prerenderizado (SSR) sin mismatch de hidratación.
+  private langSignal = signal<Lang>('es');
+  private hydrated = false;
+
   currentLang = this.langSignal.asReadonly();
 
   constructor() {
+    afterNextRender(() => {
+      const detected = this.detectClientLang();
+      this.hydrated = true;
+      if (detected !== this.langSignal()) {
+        this.langSignal.set(detected);
+      }
+    });
+
     effect(() => {
       const currentLang = this.langSignal();
-      if (this.isBrowser) {
-        localStorage.setItem('ba-lang', currentLang);
+      if (this.isBrowser && this.hydrated) {
+        try {
+          localStorage.setItem('ba-lang', currentLang);
+        } catch {
+          /* almacenamiento no disponible */
+        }
       }
       this.document.documentElement.setAttribute('lang', currentLang);
     });
   }
 
   setLanguage(lang: Lang) {
+    this.hydrated = true;
     this.langSignal.set(lang);
   }
 
@@ -31,13 +46,14 @@ export class LanguageService {
     this.setLanguage(this.langSignal() === 'es' ? 'en' : 'es');
   }
 
-  private getInitialLang(): Lang {
-    if (!this.isBrowser) return 'es'; // Default is Spanish by default as per requirements
-    
-    const saved = localStorage.getItem('ba-lang') as Lang;
-    if (saved === 'es' || saved === 'en') return saved;
-    
-    const browserLang = navigator.language.slice(0, 2);
+  private detectClientLang(): Lang {
+    try {
+      const saved = localStorage.getItem('ba-lang');
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch {
+      /* almacenamiento no disponible */
+    }
+    const browserLang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'es';
     return browserLang === 'es' ? 'es' : 'en';
   }
 }

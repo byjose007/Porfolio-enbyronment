@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
@@ -6,11 +6,13 @@ import { LanguageService } from '../../core/services/language.service';
 import { ContentService } from '../../core/services/content.service';
 import { SeoService } from '../../core/services/seo.service';
 import { UI } from '../../core/i18n';
+import { whatsappLink } from '../../core/site.config';
 import { BilingualText } from '../../core/models/portfolio.model';
 
 @Component({
   selector: 'app-case-study-detail',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
     <article class="wrap case">
@@ -58,6 +60,15 @@ import { BilingualText } from '../../core/models/portfolio.model';
           </section>
         </div>
 
+        <aside class="case-cta">
+          <h2>{{ ui().cases.ctaTitle }}</h2>
+          <p>{{ ui().cases.ctaBody }}</p>
+          <a class="btn btn-primary" [href]="wa()" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15.8V5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v6.2a1.5 1.5 0 0 1-1.5 1.5H7.2L4 15.8Z" /><path d="M7 8.2h6M7 10.6h4" /></svg>
+            {{ ui().hero.whatsapp }}
+          </a>
+        </aside>
+
         @if (next(); as n) {
           <a class="case-next" [routerLink]="['/casos', n.id]">
             <span>{{ ui().cases.next }}</span>
@@ -82,6 +93,7 @@ export class CaseStudyDetailComponent {
 
   readonly lang = this.language.currentLang;
   readonly ui = computed(() => UI[this.lang()]);
+  readonly wa = computed(() => whatsappLink(this.ui().contact.waText));
 
   private id = toSignal(this.route.paramMap.pipe(map(p => p.get('id'))));
   readonly study = computed(() => this.content.cases.find(c => c.id === this.id()) ?? null);

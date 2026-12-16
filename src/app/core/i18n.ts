@@ -1,6 +1,7 @@
 /** Textos de interfaz. El contenido largo (servicios, casos, trayectoria) vive en ContentService. */
 export const UI = {
   es: {
+    seoTitle: 'Byron Armijos — Ingeniero full-stack senior · IA aplicada',
     skip: 'Saltar al contenido',
     nav: { services: 'Servicios', cases: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
     navLabel: 'Secciones',
@@ -18,7 +19,7 @@ export const UI = {
       spec: [
         { k: 'Experiencia', v: 'Más de 10 años' },
         { k: 'Trabajo con', v: 'Angular, NestJS, Python e IA' },
-        { k: 'Modalidad', v: 'En remoto, horario europeo' },
+        { k: 'Modalidad', v: 'En remoto' },
         { k: 'Disponible para', v: 'Proyectos y empleo a tiempo completo' },
       ],
       photoAlt: 'Byron Armijos sentado en un taburete, con jersey azul marino, rodeado de dibujos sobre programación.',
@@ -51,6 +52,8 @@ export const UI = {
       back: 'Volver al inicio',
       next: 'Siguiente proyecto',
       notFound: 'No encuentro ese proyecto.',
+      ctaTitle: '¿Tienes un reto parecido?',
+      ctaBody: 'Cuéntame qué estás construyendo o qué proceso quieres resolver.',
     },
 
     about: {
@@ -60,6 +63,15 @@ export const UI = {
         'De ahí me quedan dos costumbres: escribir lo que voy a hacer antes de hacerlo y entregar código que otra persona pueda entender y mantener.',
         'Cuando uso IA, hago que diga de dónde saca cada respuesta. Y si no lo sabe, que lo diga.',
       ],
+      profileT: 'Perfil en una mirada',
+      profile: [
+        { k: 'Perfil', v: 'Frontend y full-stack: Angular, NestJS, Python' },
+        { k: 'Experiencia', v: 'Más de 10 años en aviación, banca, seguros y salud' },
+        { k: 'Fuerte en', v: 'Interfaces en tiempo real, micro-frontends, accesibilidad e IA aplicada' },
+        { k: 'Modalidad', v: 'En remoto, zona horaria CET · español e inglés' },
+        { k: 'Busco', v: 'Empleo a tiempo completo o contratos de 1 a 6 meses' },
+      ],
+      stackT: 'Tecnología',
       careerT: 'Dónde he trabajado',
       cv: 'Descargar CV',
     },
@@ -86,6 +98,7 @@ export const UI = {
   },
 
   en: {
+    seoTitle: 'Byron Armijos — Senior Full-Stack Engineer · Applied AI',
     skip: 'Skip to content',
     nav: { services: 'Services', cases: 'Projects', about: 'About', contact: 'Contact' },
     navLabel: 'Sections',
@@ -103,7 +116,7 @@ export const UI = {
       spec: [
         { k: 'Experience', v: '10+ years' },
         { k: 'I work with', v: 'Angular, NestJS, Python and AI' },
-        { k: 'Works', v: 'Remote, European hours' },
+        { k: 'Works', v: 'Remote' },
         { k: 'Open to', v: 'Projects and full-time roles' },
       ],
       photoAlt: 'Byron Armijos sitting on a stool in a navy sweater, surrounded by drawings about programming.',
@@ -136,6 +149,8 @@ export const UI = {
       back: 'Back to home',
       next: 'Next project',
       notFound: "I can't find that project.",
+      ctaTitle: 'Facing a similar challenge?',
+      ctaBody: 'Tell me what you are building or what process you want to solve.',
     },
 
     about: {
@@ -145,6 +160,15 @@ export const UI = {
         'Two habits stuck with me: write down what I am going to do before doing it, and ship code someone else can understand and maintain.',
         "When I use AI, I make it say where each answer comes from. And if it doesn't know, it says so.",
       ],
+      profileT: 'Profile at a glance',
+      profile: [
+        { k: 'Profile', v: 'Frontend and full-stack: Angular, NestJS, Python' },
+        { k: 'Experience', v: 'More than 10 years in aviation, banking, insurance and health' },
+        { k: 'Strong in', v: 'Real-time interfaces, micro-frontends, accessibility and applied AI' },
+        { k: 'Setup', v: 'Remote, CET time zone · Spanish and English' },
+        { k: 'Looking for', v: 'Full-time roles or 1 to 6 month contracts' },
+      ],
+      stackT: 'Technology',
       careerT: "Where I've worked",
       cv: 'Download CV',
     },

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { ContentService } from '../../core/services/content.service';
@@ -10,6 +10,7 @@ import { BilingualList, BilingualText } from '../../core/models/portfolio.model'
 @Component({
   selector: 'app-home',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
     <!-- Portada -->
@@ -35,7 +36,7 @@ import { BilingualList, BilingualText } from '../../core/models/portfolio.model'
         </div>
 
         <figure class="hero-photo">
-          <img src="byron-portada.jpg" width="1200" height="1607" [alt]="ui().hero.photoAlt" fetchpriority="high" />
+          <img src="byron-portada.png" width="764" height="1024" [alt]="ui().hero.photoAlt" fetchpriority="high" />
         </figure>
 
         <dl class="spec" [attr.aria-label]="ui().hero.specLabel">
@@ -131,12 +132,29 @@ import { BilingualList, BilingualText } from '../../core/models/portfolio.model'
         </div>
 
         <div class="about-data">
+          <h3>{{ ui().about.profileT }}</h3>
+          <dl class="career">
+            @for (row of ui().about.profile; track row.k) {
+              <div class="career-row"><dt>{{ row.k }}</dt><dd>{{ row.v }}</dd></div>
+            }
+          </dl>
+
+          <h3>{{ ui().about.stackT }}</h3>
+          <dl class="career">
+            @for (g of content.stack; track g.group.es) {
+              <div class="career-row"><dt>{{ tr(g.group) }}</dt><dd>{{ g.items.join(' · ') }}</dd></div>
+            }
+          </dl>
+
           <h3>{{ ui().about.careerT }}</h3>
           <dl class="career">
             @for (e of content.experiences; track e.company) {
               <div class="career-row">
                 <dt>{{ e.period.replace(' — ', '–') }}</dt>
-                <dd><b>{{ e.company }}</b>@if (e.companySub) {<span> · {{ e.companySub }}</span>}</dd>
+                <dd>
+                  <b>{{ e.company }}</b>@if (e.companySub) {<span> · {{ e.companySub }}</span>}
+                  <small>{{ tr(e.role) }}. {{ tr(e.description) }}</small>
+                </dd>
               </div>
             }
           </dl>
@@ -196,7 +214,7 @@ export class HomeComponent {
     effect(() => {
       const ui = this.ui();
       this.seo.set({
-        title: 'Byron Armijos',
+        title: ui.seoTitle,
         description: `${ui.hero.title} ${ui.hero.lead}`,
         path: '/',
       });

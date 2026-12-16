@@ -46,11 +46,11 @@ export class ContentService {
       timeline: { es: '2 a 4 semanas', en: '2 to 4 weeks' },
       price: {
         es: 'Desde USD 750 + cuota mensual desde USD 60',
-        en: 'From USD 2,000 + from USD 150/month',
+        en: 'From USD 750 + monthly fee from USD 60',
       },
       priceNote: {
         es: 'Precio para Ecuador. En España e internacional, desde USD 2.000. Los mensajes de Meta y el uso del modelo de IA se cobran aparte, a precio de coste.',
-        en: 'Meta messaging fees and AI model usage are billed separately, at cost.',
+        en: 'Price for Ecuador. In Spain and internationally, from USD 2,000. Meta messaging fees and AI model usage are billed separately, at cost.',
       },
     },
     {
@@ -85,42 +85,56 @@ export class ContentService {
       timeline: { es: '2 semanas', en: '2 weeks' },
       price: {
         es: 'Desde USD 700 · diagnóstico desde USD 120',
-        en: 'From USD 1,500 · diagnosis from €250',
+        en: 'From USD 700 · diagnosis from USD 120',
       },
       priceNote: {
         es: 'Precio para Ecuador. En España e internacional, desde USD 1.500 y diagnóstico desde 250 €.',
-        en: 'Price is fixed before we start. If the budget is tight, we cut scope, not quality.',
+        en: 'Price for Ecuador. In Spain and internationally, from USD 1,500 and diagnosis from €250. The price is fixed before we start.',
       },
     },
     {
-      id: 'angular',
-      name: { es: 'Modernización de Angular', en: 'Angular modernisation' },
+      id: 'rescate',
+      name: { es: 'Rescate de aplicaciones críticas', en: 'Critical application rescue' },
       promise: {
-        es: 'Pongo al día esa aplicación que nadie se atreve a tocar.',
-        en: 'I bring that app nobody dares to touch up to date.',
+        es: 'Estabilizo y modernizo el sistema que no se puede caer, sin parar producción.',
+        en: 'I stabilise and modernise the system that cannot go down, without stopping production.',
       },
       problem: {
-        es: 'Aplicaciones Angular antiguas, migraciones a standalone y Signals pendientes, micro-frontends que se pisan entre sí, pantallas lentas.',
-        en: 'Old Angular apps, pending migrations to standalone and Signals, micro-frontends stepping on each other, slow screens.',
+        es: 'Una aplicación de la que depende el negocio, con código antiguo, sin pruebas y que nadie se atreve a tocar. Cada cambio da miedo, las pantallas van lentas y quien la hizo ya no está. La IA genera código en minutos, pero no responde de lo que rompe en producción.',
+        en: 'An application the business depends on, with old code, no tests, and nobody willing to touch it. Every change is scary, screens are slow and the people who built it are gone. AI writes code in minutes, but it does not answer for what breaks in production.',
       },
       forWhom: {
-        es: 'Consultoras y empresas en España y la UE con equipos Angular.',
-        en: 'Consultancies and companies in Spain and the EU with Angular teams.',
+        es: 'Empresas y equipos con una aplicación Angular o web crítica (operaciones, banca, salud, logística) y poco margen para errores.',
+        en: 'Companies and teams with a critical Angular or web application (operations, banking, health, logistics) and little room for error.',
       },
       includes: {
         es: [
-          'Auditoría técnica del código y del rendimiento',
-          'Plan de migración por fases, sin parar producción',
-          'Ejecución por horas o jornadas, dentro de tu equipo',
+          'Auditoría escrita: riesgos, deuda técnica y rendimiento, ordenados por impacto',
+          'Pruebas de seguridad antes de tocar nada, para que cada cambio se pueda verificar',
+          'Plan por fases con hitos y vuelta atrás, sin parar producción',
+          'Migración y mejoras (Angular moderno, Signals, rendimiento), con IA como herramienta y revisión humana de cada cambio',
+          'Documentación y traspaso para que tu equipo pueda mantenerlo solo',
         ],
         en: [
-          'Technical audit of code and performance',
-          'Phased migration plan that keeps production running',
-          'Hands-on delivery by the hour or day, inside your team',
+          'Written audit: risks, technical debt and performance, ranked by impact',
+          'Safety-net tests before touching anything, so every change can be verified',
+          'Phased plan with milestones and rollback, without stopping production',
+          'Migration and improvements (modern Angular, Signals, performance), using AI as a tool with human review of every change',
+          'Documentation and handover so your team can maintain it alone',
         ],
       },
-      timeline: { es: 'Contratos de 1 a 6 meses', en: '1 to 6 month contracts' },
-      price: { es: 'Desde 450 € por jornada', en: 'From €450 per day' },
+      timeline: {
+        es: 'Auditoría en 1 semana · rescate de 1 a 6 meses',
+        en: 'Audit in 1 week · rescue over 1 to 6 months',
+      },
+      price: {
+        es: 'Auditoría desde 900 € · después, por fases o desde 450 € por jornada',
+        en: 'Audit from €900 · then by phase, or from €450 per day',
+      },
+      priceNote: {
+        es: 'La auditoría se descuenta si seguimos adelante. Trabajo en remoto y dentro de tu equipo.',
+        en: 'The audit fee is deducted if we go ahead. I work remotely, inside your team.',
+      },
     },
   ];
 

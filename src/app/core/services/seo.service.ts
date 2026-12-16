@@ -19,6 +19,8 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: opts.description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:type', content: opts.type ?? 'website' });
+    this.meta.updateTag({ name: 'twitter:title', content: fullTitle });
+    this.meta.updateTag({ name: 'twitter:description', content: opts.description });
 
     let link = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {

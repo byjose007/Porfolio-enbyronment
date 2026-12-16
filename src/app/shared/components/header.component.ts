@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { LanguageService } from '../../core/services/language.service';
@@ -8,6 +8,7 @@ import { whatsappLink } from '../../core/site.config';
 @Component({
   selector: 'app-header',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
     <a class="skip" href="#main">{{ ui().skip }}</a>
@@ -56,6 +57,11 @@ export class HeaderComponent {
     { id: 'sobre-mi', key: 'about' },
     { id: 'contacto', key: 'contact' },
   ] as const;
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.open()) this.open.set(false);
+  }
 
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => this.open.set(false));
